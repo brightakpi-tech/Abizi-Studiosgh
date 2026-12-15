@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photography Gallery | ABIZI STUDIOS</title><meta name="description" content="Browse and search the ABIZI STUDIOS portfolio: weddings, graduation, birthday, baby, family, portraits, outdoor and Ghanaian traditional photography.">
+<meta name="theme-color" content="#0e0a0b"><link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<meta property="og:title" content="Photography Gallery | ABIZI STUDIOS"><meta property="og:description" content="Browse and search the ABIZI STUDIOS portfolio: weddings, graduation, birthday, baby, family, portraits, outdoor and Ghanaian traditional photography."><meta property="og:type" content="website"><meta property="og:image" content="/img/photos/wedding-first-dance.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Photographer","name":"ABIZI STUDIOS","slogan":"Capturing Moments. Creating Memories.","telephone":"+233570185207","areaServed":"Ghana"}</script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main"><div class="page-head"><div class="wrap"><h1 id="gtitle">Gallery</h1><p id="gblurb">Browse our portfolio or search for a style, occasion or look.</p></div></div>
+<section style="padding-top:2rem"><div class="wrap"><div class="tools">
+<form class="searchbox" role="search" id="sform" autocomplete="off"><label class="skip" for="q">Search photographs</label><input id="q" type="search" placeholder="Search: birthday, kente, male portraits, baby…" aria-autocomplete="list"><ul class="suggest" id="sug" hidden></ul></form>
+<div class="chips" id="catchips" aria-label="Categories"></div>
+<div class="chips" id="quick"><span class="chips-label">Try:</span></div></div>
+<p class="muted" id="count" aria-live="polite" style="margin-bottom:1rem"></p>
+<div class="masonry" id="grid"></div><div id="empty" class="empty" hidden></div></div></section></main>
+<footer id="site-footer"></footer>
+<script src="/js/app.js"></script>
+<script>(async()=>{await Abizi.load();Abizi.chrome();const h=document.getElementById('site-header');const f=()=>h.classList.toggle('solid',scrollY>40);f();addEventListener('scroll',f,{passive:true});
+
+const {settings,photos}=Abizi.state;const esc=Abizi.esc;const lb=Abizi.lightbox();
+const cats=photos.categories;const used=cats.filter(c=>photos.photos.some(p=>p.categories.includes(c.slug)));
+let cat=new URLSearchParams(location.search).get('cat')||'';let q=new URLSearchParams(location.search).get('q')||'';
+const inp=document.getElementById('q'),sug=document.getElementById('sug');inp.value=q;
+const chipsEl=document.getElementById('catchips');
+function render(){
+ document.querySelectorAll('#catchips .chip').forEach(b=>b.classList.toggle('on',b.dataset.c===cat));
+ const c=cats.find(x=>x.slug===cat);
+ document.getElementById('gtitle').textContent=c?c.name+' Photography':'Gallery';
+ document.getElementById('gblurb').textContent=c?c.blurb:'Browse our portfolio or search for a style, occasion or look.';
+ document.title=(c?c.name+' Photography':'Gallery')+' | ABIZI STUDIOS';
+ let list=photos.photos;if(cat)list=list.filter(p=>p.categories.includes(cat));
+ list=Abizi.searchPhotos(q,list,cats);
+ const g=document.getElementById('grid'),e=document.getElementById('empty');
+ document.getElementById('count').textContent=list.length?`${list.length} photograph${list.length>1?'s':''}`:'';
+ if(list.length){g.hidden=true;g.hidden=false;e.hidden=true;Abizi.mountGrid(g,list,lb)}
+ else{g.innerHTML='';e.hidden=false;
+  const what=c?c.name.toLowerCase():'this';const w=q?`We couldn't find any photographs matching “${esc(q)}”${c?' in '+esc(c.name):''}.`:`Our ${esc(c?c.name:'')} gallery is being curated and new photographs are coming soon.`;
+  e.innerHTML=`<h3>${q?'No results found':'Coming soon'}</h3><p class="muted" style="margin-top:.6rem">${w}</p><p class="muted">${q?'Try a simpler word such as “birthday”, “kente” or “portrait”, or browse a category above.':'Contact us to book this kind of shoot today.'}</p><div class="hero-btns">${q?'<button class="btn" id="clr">Clear search</button>':''}<a class="btn btn-wa" href="${Abizi.waLink(Abizi.serviceMsg((c?c.name.toLowerCase()+' ':'')+'photography'))}" target="_blank" rel="noopener">Ask on WhatsApp</a></div>`;
+  const cl=document.getElementById('clr');if(cl)cl.onclick=()=>{q='';inp.value='';render()}}
+ const u=new URL(location);cat?u.searchParams.set('cat',cat):u.searchParams.delete('cat');q?u.searchParams.set('q',q):u.searchParams.delete('q');history.replaceState(null,'',u);
+}
+chipsEl.innerHTML=`<button class="chip" data-c="">All</button>`+used.map(c=>`<button class="chip" data-c="${c.slug}">${esc(c.name)}</button>`).join('')+cats.filter(c=>!used.includes(c)).map(c=>`<button class="chip" data-c="${c.slug}" style="opacity:.55">${esc(c.name)}</button>`).join('');
+chipsEl.onclick=e=>{const b=e.target.closest('.chip');if(b){cat=b.dataset.c;render()}};
+const qk=document.getElementById('quick');['Male portraits','Female portraits','Kente','Graduation pictures','Baby','Outdoor','Studio portraits'].forEach(t=>{const b=document.createElement('button');b.className='chip';b.textContent=t;b.onclick=()=>{cat='';q=t;inp.value=t;render()};qk.appendChild(b)});
+inp.addEventListener('input',()=>{q=inp.value;const s=Abizi.suggestions(q,photos.photos,cats);sug.hidden=!s.length;sug.innerHTML=s.map(x=>`<li><button type="button">${esc(x)}</button></li>`).join('');render()});
+sug.onclick=e=>{const b=e.target.closest('button');if(b){inp.value=q=b.textContent;sug.hidden=true;render()}};
+document.addEventListener('click',e=>{if(!e.target.closest('.searchbox'))sug.hidden=true});
+document.getElementById('sform').onsubmit=e=>{e.preventDefault();sug.hidden=true;render()};
+render();
+
+})().catch(e=>{console.error(e);document.getElementById('main').insertAdjacentHTML('afterbegin','<p class="wrap" style="padding-top:9rem">Sorry, something went wrong loading this page. Please refresh.</p>')});</script>
+</body></html>

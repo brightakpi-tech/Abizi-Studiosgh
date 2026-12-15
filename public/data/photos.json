@@ -1,0 +1,268 @@
+{
+ "categories": [
+  {
+   "slug": "wedding",
+   "name": "Wedding",
+   "blurb": "Timeless coverage of your vows, your people and your day."
+  },
+  {
+   "slug": "pre-wedding",
+   "name": "Pre-Wedding",
+   "blurb": "Romantic sessions before the big day."
+  },
+  {
+   "slug": "engagement",
+   "name": "Engagement",
+   "blurb": "Celebrating the yes in beautiful style."
+  },
+  {
+   "slug": "birthday",
+   "name": "Birthday",
+   "blurb": "Milestones, glamour and celebration."
+  },
+  {
+   "slug": "graduation",
+   "name": "Graduation",
+   "blurb": "Cap, gown, kente and proud achievements."
+  },
+  {
+   "slug": "maternity",
+   "name": "Maternity",
+   "blurb": "Honouring the glow of expectant mothers."
+  },
+  {
+   "slug": "baby",
+   "name": "Baby",
+   "blurb": "Gentle, joyful portraits of your little ones."
+  },
+  {
+   "slug": "family",
+   "name": "Family",
+   "blurb": "Together, in portraits you will treasure."
+  },
+  {
+   "slug": "portraits",
+   "name": "Studio Portraits",
+   "blurb": "Refined studio portraiture with striking light."
+  },
+  {
+   "slug": "outdoor",
+   "name": "Outdoor",
+   "blurb": "Golden-hour and location shoots across Ghana."
+  },
+  {
+   "slug": "traditional",
+   "name": "Ghanaian Traditional",
+   "blurb": "Kente, gold and heritage, photographed with pride."
+  },
+  {
+   "slug": "corporate",
+   "name": "Corporate",
+   "blurb": "Polished headshots and team portraits."
+  },
+  {
+   "slug": "branding",
+   "name": "Personal Branding",
+   "blurb": "Images that sell you and your story."
+  },
+  {
+   "slug": "fashion",
+   "name": "Fashion",
+   "blurb": "Editorial looks and styled concepts."
+  },
+  {
+   "slug": "event",
+   "name": "Events",
+   "blurb": "Candid, lively event coverage."
+  },
+  {
+   "slug": "couple",
+   "name": "Couples",
+   "blurb": "Intimate portraits for two."
+  },
+  {
+   "slug": "christmas",
+   "name": "Christmas",
+   "blurb": "Festive seasonal family sessions."
+  }
+ ],
+ "photos": [
+  {
+   "id": "sunset-beach-portrait",
+   "file": "/img/photos/sunset-beach-portrait.jpg",
+   "thumb": "/img/thumbs/sunset-beach-portrait.jpg",
+   "title": "Sunset by the Sea",
+   "description": "A golden-hour beach portrait with the Atlantic glowing behind.",
+   "categories": [
+    "outdoor",
+    "portraits"
+   ],
+   "keywords": "outdoor beach sunset female woman girl portrait locs ocean"
+  },
+  {
+   "id": "kente-royal-regalia",
+   "file": "/img/photos/kente-royal-regalia.jpg",
+   "thumb": "/img/thumbs/kente-royal-regalia.jpg",
+   "title": "Royal Kente Regalia",
+   "description": "Hand-woven kente and gold jewellery in a regal studio portrait.",
+   "categories": [
+    "traditional",
+    "portraits"
+   ],
+   "keywords": "kente gold traditional ghanaian heritage female woman royal cultural"
+  },
+  {
+   "id": "wedding-first-dance",
+   "file": "/img/photos/wedding-first-dance.jpg",
+   "thumb": "/img/thumbs/wedding-first-dance.jpg",
+   "title": "The First Dance",
+   "description": "A bride and groom share their first dance beneath chandeliers.",
+   "categories": [
+    "wedding",
+    "couple"
+   ],
+   "keywords": "wedding bride groom first dance reception couple white"
+  },
+  {
+   "id": "wedding-guests-celebration",
+   "file": "/img/photos/wedding-guests-celebration.jpg",
+   "thumb": "/img/thumbs/wedding-guests-celebration.jpg",
+   "title": "Celebrating Together",
+   "description": "Guests in coordinated navy attire celebrate at the wedding.",
+   "categories": [
+    "wedding",
+    "event"
+   ],
+   "keywords": "wedding guests celebration aso ebi navy friends group men women event"
+  },
+  {
+   "id": "baby-girl-floral-tulle",
+   "file": "/img/photos/baby-girl-floral-tulle.jpg",
+   "thumb": "/img/thumbs/baby-girl-floral-tulle.jpg",
+   "title": "Little Blossom",
+   "description": "A baby girl in cream tulle, surrounded by roses and sunflowers.",
+   "categories": [
+    "baby",
+    "birthday"
+   ],
+   "keywords": "baby girl flowers roses sunflowers tulle infant newborn cute"
+  },
+  {
+   "id": "baby-girl-toy-car",
+   "file": "/img/photos/baby-girl-toy-car.jpg",
+   "thumb": "/img/thumbs/baby-girl-toy-car.jpg",
+   "title": "Little Racer",
+   "description": "A smiling baby girl takes the wheel of a red ride-on car.",
+   "categories": [
+    "baby",
+    "birthday"
+   ],
+   "keywords": "baby girl toy car red toddler cute fun"
+  },
+  {
+   "id": "graduation-kente-stole-man",
+   "file": "/img/photos/graduation-kente-stole-man.jpg",
+   "thumb": "/img/thumbs/graduation-kente-stole-man.jpg",
+   "title": "Hard Work, Paid Off",
+   "description": "A graduate in a three-piece suit and kente stole beams with pride.",
+   "categories": [
+    "graduation",
+    "portraits"
+   ],
+   "keywords": "graduation graduate male man cap gown kente stole suit university pictures"
+  },
+  {
+   "id": "graduation-red-lace-podium",
+   "file": "/img/photos/graduation-red-lace-podium.jpg",
+   "thumb": "/img/thumbs/graduation-red-lace-podium.jpg",
+   "title": "Class of Celebration",
+   "description": "A graduate in red lace and gold heels poses on a podium.",
+   "categories": [
+    "graduation",
+    "portraits"
+   ],
+   "keywords": "graduation graduate female woman cap kente stole red dress podium university pictures"
+  },
+  {
+   "id": "birthday-blue-satin-studio",
+   "file": "/img/photos/birthday-blue-satin-studio.jpg",
+   "thumb": "/img/thumbs/birthday-blue-satin-studio.jpg",
+   "title": "Birthday in Blue",
+   "description": "A birthday studio shoot in satin blue against a metallic floor.",
+   "categories": [
+    "birthday"
+   ],
+   "keywords": "birthday female woman girl blue satin heels studio glamour"
+  },
+  {
+   "id": "birthday-red-sequin-gown",
+   "file": "/img/photos/birthday-red-sequin-gown.jpg",
+   "thumb": "/img/thumbs/birthday-red-sequin-gown.jpg",
+   "title": "Red Carpet Birthday",
+   "description": "A birthday queen in a sequin gown with oversized gift boxes.",
+   "categories": [
+    "birthday"
+   ],
+   "keywords": "birthday female woman girl red sequin gown gift fascinator studio"
+  },
+  {
+   "id": "baby-girl-rose-skirt",
+   "file": "/img/photos/baby-girl-rose-skirt.jpg",
+   "thumb": "/img/thumbs/baby-girl-rose-skirt.jpg",
+   "title": "Rosy Smiles",
+   "description": "A toddler in a rose-print skirt with playful bubble puffs.",
+   "categories": [
+    "baby",
+    "birthday"
+   ],
+   "keywords": "baby girl toddler pink roses skirt hair cute"
+  },
+  {
+   "id": "baby-boy-blue-studio",
+   "file": "/img/photos/baby-boy-blue-studio.jpg",
+   "thumb": "/img/thumbs/baby-boy-blue-studio.jpg",
+   "title": "Little Gentleman",
+   "description": "A baby boy in cheerful blue against a bold studio backdrop.",
+   "categories": [
+    "baby",
+    "birthday"
+   ],
+   "keywords": "baby boy toddler blue studio cute male"
+  },
+  {
+   "id": "family-in-white",
+   "file": "/img/photos/family-in-white.jpg",
+   "thumb": "/img/thumbs/family-in-white.jpg",
+   "title": "Family in White",
+   "description": "A mother and her sons in matching white, photographed on charcoal.",
+   "categories": [
+    "family"
+   ],
+   "keywords": "family mother sons children white studio portrait mum"
+  },
+  {
+   "id": "portrait-crystal-blazer",
+   "file": "/img/photos/portrait-crystal-blazer.jpg",
+   "thumb": "/img/thumbs/portrait-crystal-blazer.jpg",
+   "title": "Crystal Blazer",
+   "description": "A sharp studio portrait of a man in a crystal-embellished blazer.",
+   "categories": [
+    "portraits",
+    "branding"
+   ],
+   "keywords": "male man portrait studio suit blazer crystals watch headshot branding"
+  },
+  {
+   "id": "christmas-family-shoot",
+   "file": "/img/photos/christmas-family-shoot.jpg",
+   "thumb": "/img/thumbs/christmas-family-shoot.jpg",
+   "title": "Christmas Morning",
+   "description": "A festive family session beside the tree in matching pyjamas.",
+   "categories": [
+    "christmas",
+    "family"
+   ],
+   "keywords": "christmas family xmas tree gifts pyjamas mother sons festive holiday"
+  }
+ ]
+}

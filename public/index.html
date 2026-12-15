@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ABIZI STUDIOS | Luxury Photography in Ghana</title><meta name="description" content="ABIZI STUDIOS: wedding, graduation, birthday, baby, family and portrait photography in Ghana. Capturing Moments. Creating Memories.">
+<meta name="theme-color" content="#0e0a0b"><link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<meta property="og:title" content="ABIZI STUDIOS | Luxury Photography in Ghana"><meta property="og:description" content="ABIZI STUDIOS: wedding, graduation, birthday, baby, family and portrait photography in Ghana. Capturing Moments. Creating Memories."><meta property="og:type" content="website"><meta property="og:image" content="/img/photos/wedding-first-dance.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Photographer","name":"ABIZI STUDIOS","slogan":"Capturing Moments. Creating Memories.","telephone":"+233570185207","areaServed":"Ghana"}</script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main">
+<section class="hero" aria-label="Welcome"><div class="hero-slides" id="slides"></div>
+<div class="wrap hero-inner"><h1>Capturing Moments. Creating Memories.</h1>
+<p class="lead">ABIZI STUDIOS is a Ghanaian photography studio for weddings, graduations, birthdays, portraits and the milestones in between.</p>
+<div class="hero-btns"><a class="btn btn-gold" href="/gallery/">Explore our gallery</a><a class="btn" href="/services/">View our services</a><a class="btn" href="/booking/">Book a photoshoot</a><a class="btn btn-wa" data-wa="greeting">Contact us on WhatsApp</a></div></div>
+<div class="hero-dots" id="dots"></div></section>
+
+<section><div class="wrap intro"><div><h2>Welcome to Abizi Studios</h2><div class="rule"></div>
+<p>We believe the best photographs feel like you on your best day: relaxed, radiant and unmistakably yours.</p>
+<p>From a baby's first portrait to a bride's first dance, we bring studio-grade lighting, thoughtful direction and a warm, unhurried approach to every session, in our studio or on location.</p>
+<a class="btn" href="/about/">Our story</a></div><img id="introImg" alt="Studio portrait by Abizi Studios" src="/img/photos/kente-royal-regalia.jpg"></div></section>
+
+<section class="s-cream"><div class="wrap"><div class="s-head"><h2>Featured categories</h2><div class="rule"></div><p>Find the kind of shoot you have in mind.</p></div><div class="cats" id="cats"></div></div></section>
+
+<section><div class="wrap"><div class="s-head"><h2>Selected portfolio</h2><div class="rule"></div></div><div class="masonry" id="portfolio"></div><div class="more"><a class="btn" href="/gallery/">See the full gallery</a></div></div></section>
+
+<section class="s-cream"><div class="wrap"><div class="s-head"><h2>Our services</h2><div class="rule"></div><p>Photography and video for every milestone.</p></div><div class="svc-grid" id="svcs"></div><div class="more"><a class="btn btn-dark" href="/services/">All services</a></div></div></section>
+
+<section class="s-burg"><div class="wrap"><div class="s-head"><h2>Why choose Abizi Studios</h2></div><div class="why">
+<div><h3>Studio-grade craft</h3><p>Professional lighting, sets and retouching on every session.</p></div>
+<div><h3>Every occasion</h3><p>Weddings, graduations, babies, families, portraits, brands and events.</p></div>
+<div><h3>Made for Ghana</h3><p>Kente, gold and heritage styling, photographed with pride and respect.</p></div>
+<div><h3>Privacy you can trust</h3><p>Private client galleries, secured with a PIN, for sessions that are not for public view.</p></div></div></div></section>
+
+<section><div class="wrap"><div class="s-head center"><h2>Kind words</h2><div class="rule"></div></div><div class="tslider" id="tslider"></div><div class="tdots" id="tdots"></div></div></section>
+
+<section class="band"><div class="wrap"><h2>Ready for your shoot?</h2><p class="muted" style="margin-top:.8rem">Send a booking request and we will confirm your date personally.</p><div class="hero-btns"><a class="btn btn-gold" href="/booking/">Book a photoshoot</a><a class="btn btn-wa" data-wa="greeting">Chat on WhatsApp</a></div></div></section>
+
+<section><div class="wrap center"><h2>Follow Abizi Studios</h2><div class="socials" style="justify-content:center" data-socials></div></div></section></main>
+<footer id="site-footer"></footer>
+<script src="/js/app.js"></script>
+<script>(async()=>{await Abizi.load();Abizi.chrome();const h=document.getElementById('site-header');const f=()=>h.classList.toggle('solid',scrollY>40);f();addEventListener('scroll',f,{passive:true});
+
+const {settings,photos}=Abizi.state;const esc=Abizi.esc;
+const hs=settings.heroImages&&settings.heroImages.length?settings.heroImages:[photos.photos[0].file];
+const sl=document.getElementById('slides'),dots=document.getElementById('dots');
+sl.innerHTML=hs.map((s,i)=>`<img src="${s}" alt="" ${i?'loading="lazy"':'fetchpriority="high"'}>`).join('');
+dots.innerHTML=hs.length>1?hs.map((s,i)=>`<button aria-label="Slide ${i+1}"></button>`).join(''):'';
+let cur=0;const imgs=[...sl.children],db=[...dots.children];
+const show=n=>{cur=n;imgs.forEach((im,i)=>im.classList.toggle('on',i===n));db.forEach((d,i)=>d.classList.toggle('on',i===n))};
+show(0);let tm=hs.length>1&&!matchMedia('(prefers-reduced-motion:reduce)').matches?setInterval(()=>show((cur+1)%imgs.length),6500):0;
+db.forEach((d,i)=>d.onclick=()=>{clearInterval(tm);show(i)});
+document.getElementById('cats').innerHTML=photos.categories.map(c=>{const ps=photos.photos.filter(p=>p.categories.includes(c.slug));return ps.length?`<a class="cat" href="/gallery/${c.slug}"><img src="${ps[0].thumb}" alt="${esc(c.name)} photography" loading="lazy"><span>${esc(c.name)}<small>${ps.length} photo${ps.length>1?'s':''}</small></span></a>`:''}).join('');
+const sel=photos.photos.slice(0,9);const lb=Abizi.lightbox();Abizi.mountGrid(document.getElementById('portfolio'),sel,lb);
+const SV=[{"id": "photography", "name": "Photography", "desc": "Professional portrait and lifestyle photography with a refined, editorial eye.", "img": "/img/photos/portrait-crystal-blazer.jpg", "msg": "a photography session"}, {"id": "videography", "name": "Videography", "desc": "Cinematic highlight films and event videos that bring your story to life in motion.", "img": "/img/photos/wedding-first-dance.jpg", "msg": "videography"}, {"id": "wedding", "name": "Wedding Coverage", "desc": "Full-day wedding coverage from preparation to the last dance, delivered with care.", "img": "/img/photos/wedding-guests-celebration.jpg", "msg": "wedding photography coverage"}, {"id": "graduation", "name": "Graduation Photography", "desc": "Celebrate your achievement in cap, gown and kente with studio or campus portraits.", "img": "/img/photos/graduation-kente-stole-man.jpg", "msg": "a graduation photoshoot"}, {"id": "birthday", "name": "Birthday Photography", "desc": "Glamorous birthday studio sessions with styled sets, props and outfits.", "img": "/img/photos/birthday-red-sequin-gown.jpg", "msg": "a birthday photoshoot"}, {"id": "portraits", "name": "Studio Portraits", "desc": "Flawless lighting and direction for portraits you will be proud to share.", "img": "/img/photos/graduation-red-lace-podium.jpg", "msg": "studio portraits"}, {"id": "outdoor", "name": "Outdoor Photoshoots", "desc": "Beach, garden and city locations at golden hour, anywhere in Ghana.", "img": "/img/photos/sunset-beach-portrait.jpg", "msg": "an outdoor photoshoot"}, {"id": "baby", "name": "Maternity & Baby Photography", "desc": "Gentle sessions for expectant mothers, newborns and growing little ones.", "img": "/img/photos/baby-girl-floral-tulle.jpg", "msg": "a maternity or baby photoshoot"}, {"id": "family", "name": "Family Photography", "desc": "Relaxed, joyful family portraits and festive seasonal sessions.", "img": "/img/photos/family-in-white.jpg", "msg": "a family photoshoot"}, {"id": "corporate", "name": "Corporate Photography", "desc": "Headshots, team portraits and branding images for confident businesses.", "img": "/img/photos/portrait-crystal-blazer.jpg", "msg": "corporate photography"}, {"id": "printing", "name": "Professional Photo Printing", "desc": "Gallery-quality prints, framed pieces and albums to hold and display.", "img": "/img/photos/kente-royal-regalia.jpg", "msg": "professional photo printing"}];document.getElementById('svcs').innerHTML=SV.slice(0,6).map(s=>`<article class="svc"><img src="${s.img}" alt="${esc(s.name)}" loading="lazy"><div><h3>${esc(s.name)}</h3><p>${esc(s.desc)}</p><a class="btn btn-dark" data-wa="${esc(Abizi.serviceMsg(s.msg))}">Enquire</a></div></article>`).join('');
+document.querySelectorAll('#svcs [data-wa]').forEach(a=>{a.href=Abizi.waLink(a.dataset.wa);a.target='_blank';a.rel='noopener'});
+const T=await (await fetch('/data/testimonials.json')).json();const ts=T.testimonials&&T.testimonials.length?T.testimonials:[];
+const ts2=document.getElementById('tslider');
+if(!ts.length){ts2.innerHTML='<p class="muted">Client reviews will appear here soon.</p>'}else{
+ts2.innerHTML=ts.map((t,i)=>`<div class="tq ${i?'':'on'}">${t.photo?`<img src="${esc(t.photo)}" alt="${esc(t.name)}">`:''}<blockquote>“${esc(t.feedback)}”</blockquote><cite>${esc(t.name)}</cite>${t.placeholder?'<span class="badge">Sample review – placeholder until a real one is added</span>':''}</div>`).join('');
+const q=[...ts2.children],td=document.getElementById('tdots');td.innerHTML=q.length>1?q.map((_,i)=>`<button aria-label="Review ${i+1}"></button>`).join(''):'';const tb=[...td.children];
+let ci=0;const sh=n=>{ci=n;q.forEach((e,i)=>e.classList.toggle('on',i===n));tb.forEach((d,i)=>d.classList.toggle('on',i===n))};sh(0);tb.forEach((b,i)=>b.onclick=()=>sh(i));
+if(q.length>1)setInterval(()=>sh((ci+1)%q.length),8000)}
+
+})().catch(e=>{console.error(e);document.getElementById('main').insertAdjacentHTML('afterbegin','<p class="wrap" style="padding-top:9rem">Sorry, something went wrong loading this page. Please refresh.</p>')});</script>
+</body></html>

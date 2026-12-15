@@ -1,0 +1,84 @@
+# Admin panel (Decap CMS). Change `repo` to YOUR GitHub "username/repository" – see README.
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/YOUR-REPO-NAME
+  branch: main
+media_folder: "public/img/photos"
+public_folder: "/img/photos"
+site_url: https://YOUR-SITE.netlify.app
+display_url: https://YOUR-SITE.netlify.app
+collections:
+  - name: photos
+    label: "Photographs & categories"
+    files:
+      - name: photos
+        label: "All public photographs"
+        file: "public/data/photos.json"
+        fields:
+          - label: "Categories"
+            name: categories
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Slug (lowercase, no spaces)", name: slug, widget: string }
+              - { label: "Name", name: name, widget: string }
+              - { label: "Short description", name: blurb, widget: text }
+          - label: "Photographs"
+            name: photos
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: "ID (unique, lowercase, no spaces)", name: id, widget: string }
+              - { label: "Title", name: title, widget: string }
+              - { label: "Description", name: description, widget: text }
+              - { label: "Full-size image", name: file, widget: image }
+              - { label: "Thumbnail (same image is fine)", name: thumb, widget: image }
+              - { label: "Category slugs", name: categories, widget: list, hint: "e.g. wedding, couple" }
+              - { label: "Search keywords", name: keywords, widget: text, hint: "Words people might search: male, female, kente, beach…" }
+  - name: site
+    label: "Website settings"
+    files:
+      - name: settings
+        label: "Contact, WhatsApp, social links, hours, banners"
+        file: "public/data/settings.json"
+        fields:
+          - { label: "Business name", name: businessName, widget: string }
+          - { label: "Tagline", name: tagline, widget: string }
+          - { label: "WhatsApp number (digits only, with country code)", name: whatsapp, widget: string }
+          - { label: "WhatsApp number (as displayed)", name: whatsappDisplay, widget: string }
+          - { label: "Business email", name: email, widget: string, required: false }
+          - { label: "Studio address", name: address, widget: string }
+          - { label: "Google Maps embed URL", name: mapEmbedUrl, widget: string, required: false }
+          - { label: "Opening hours", name: hours, widget: text }
+          - { label: "Instagram username", name: instagramHandle, widget: string }
+          - { label: "Instagram profile link", name: instagramUrl, widget: string, required: false }
+          - { label: "Facebook name", name: facebookHandle, widget: string }
+          - { label: "Facebook profile link", name: facebookUrl, widget: string, required: false }
+          - { label: "TikTok username", name: tiktokHandle, widget: string }
+          - { label: "TikTok profile link", name: tiktokUrl, widget: string, required: false }
+          - { label: "Homepage banner images", name: heroImages, widget: list, field: { label: Image, name: image, widget: image } }
+      - name: testimonials
+        label: "Client testimonials"
+        file: "public/data/testimonials.json"
+        fields:
+          - label: "Testimonials"
+            name: testimonials
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: "Client name", name: name, widget: string }
+              - { label: "Feedback", name: feedback, widget: text }
+              - { label: "Photo", name: photo, widget: image, required: false }
+              - { label: "Is this a sample/placeholder?", name: placeholder, widget: boolean, default: false }
+      - name: team
+        label: "Team & studio photos (About page)"
+        file: "public/data/team.json"
+        fields:
+          - label: "Members"
+            name: members
+            widget: list
+            summary: "{{fields.name}}"
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Role, name: role, widget: string }
+              - { label: Photo, name: photo, widget: image }

@@ -1,0 +1,16 @@
+{
+ "testimonials": [
+  {
+   "name": "Sample Client",
+   "feedback": "Placeholder review: replace this with a genuine client testimonial.",
+   "photo": "",
+   "placeholder": true
+  },
+  {
+   "name": "Sample Client",
+   "feedback": "Placeholder review: add real feedback from your clients in the admin area.",
+   "photo": "",
+   "placeholder": true
+  }
+ ]
+}

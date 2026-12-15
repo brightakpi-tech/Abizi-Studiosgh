@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About | ABIZI STUDIOS</title><meta name="description" content="The story, mission and vision behind ABIZI STUDIOS, a premium photography studio in Ghana.">
+<meta name="theme-color" content="#0e0a0b"><link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<meta property="og:title" content="About | ABIZI STUDIOS"><meta property="og:description" content="The story, mission and vision behind ABIZI STUDIOS, a premium photography studio in Ghana."><meta property="og:type" content="website"><meta property="og:image" content="/img/photos/wedding-first-dance.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Photographer","name":"ABIZI STUDIOS","slogan":"Capturing Moments. Creating Memories.","telephone":"+233570185207","areaServed":"Ghana"}</script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main"><div class="page-head"><div class="wrap"><h1>About Abizi Studios</h1><p>Capturing Moments. Creating Memories.</p></div></div>
+<section style="padding-top:2rem"><div class="wrap intro"><div class="prose"><h2>Our story</h2><div class="rule"></div>
+<p>ABIZI STUDIOS is a Ghana-based photography studio built on a simple idea: everyone deserves to see themselves at their most confident, joyful and radiant.</p>
+<p>What began as a passion for light and portraiture has grown into a full studio for weddings, graduations, birthdays, babies, families, brands and events.</p>
+<p class="muted"><em>Studio owner: replace this story with your own words in the admin area (Pages → About).</em></p></div>
+<img src="/img/photos/graduation-red-lace-podium.jpg" alt="Studio portrait by Abizi Studios"></div></section>
+<section class="s-cream"><div class="wrap"><div class="vm"><div><h3>Our mission</h3><p>To create timeless, beautiful photographs that let our clients relive their most meaningful moments for generations.</p></div><div><h3>Our vision</h3><p>To be Ghana’s most trusted name in premium photography, celebrated at home and recognised internationally.</p></div></div></div></section>
+<section><div class="wrap why"><div><h3>Our passion</h3><p>We are in love with light, colour and the small moments that make a photograph feel alive.</p></div><div><h3>Our commitment to quality</h3><p>Careful lighting, deliberate direction and meticulous editing on every frame we deliver.</p></div><div><h3>Our creative philosophy</h3><p>Honest, elegant and personal. We style the set, but the personality in the picture is always yours.</p></div></div></section>
+<section class="s-burg"><div class="wrap"><div class="s-head"><h2>Our studio and team</h2><p>Team and studio photographs will be added here.</p></div><div class="team" id="team"></div><div class="hero-btns" style="margin-top:2rem"><a class="btn btn-gold" href="/booking/">Book a photoshoot</a><a class="btn btn-wa" data-wa="greeting">Chat on WhatsApp</a></div></div></section></main>
+<footer id="site-footer"></footer>
+<script src="/js/app.js"></script>
+<script>(async()=>{await Abizi.load();Abizi.chrome();const h=document.getElementById('site-header');const f=()=>h.classList.toggle('solid',scrollY>40);f();addEventListener('scroll',f,{passive:true});
+fetch('/data/team.json').then(r=>r.json()).then(t=>{const m=t.members||[];document.getElementById('team').innerHTML=m.map(x=>`<figure><img src="${Abizi.esc(x.photo)}" alt="${Abizi.esc(x.name)}" loading="lazy"><figcaption><strong>${Abizi.esc(x.name)}</strong><br><span class="muted">${Abizi.esc(x.role)}</span></figcaption></figure>`).join('')}).catch(()=>{});
+})().catch(e=>{console.error(e);document.getElementById('main').insertAdjacentHTML('afterbegin','<p class="wrap" style="padding-top:9rem">Sorry, something went wrong loading this page. Please refresh.</p>')});</script>
+</body></html>

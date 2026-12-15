@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Booking Request Received | ABIZI STUDIOS</title><meta name="description" content="Your booking request was received.">
+<meta name="theme-color" content="#0e0a0b"><link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<meta property="og:title" content="Booking Request Received | ABIZI STUDIOS"><meta property="og:description" content="Your booking request was received."><meta property="og:type" content="website"><meta property="og:image" content="/img/photos/wedding-first-dance.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css"><meta name="robots" content="noindex">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Photographer","name":"ABIZI STUDIOS","slogan":"Capturing Moments. Creating Memories.","telephone":"+233570185207","areaServed":"Ghana"}</script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main"><div class="page-head"><div class="wrap"><h1>Request received</h1><p id="tmsg">Thank you! Your booking request has been sent to Abizi Studios.</p></div></div>
+<section style="padding-top:2rem"><div class="wrap prose"><h2>What happens next</h2><div class="rule"></div><p>Your appointment is <strong>not yet confirmed</strong>. Our team will review your request and contact you to approve it, suggest another time, or let you know if the date is unavailable.</p><p>For a faster reply, message us on WhatsApp with your request details.</p><div class="hero-btns"><a class="btn btn-wa" id="twa" data-wa="greeting">Continue on WhatsApp</a><a class="btn" href="/gallery/">Back to gallery</a></div></div></section></main>
+<footer id="site-footer"></footer>
+<script src="/js/app.js"></script>
+<script>(async()=>{await Abizi.load();Abizi.chrome();const h=document.getElementById('site-header');const f=()=>h.classList.toggle('solid',scrollY>40);f();addEventListener('scroll',f,{passive:true});
+try{const b=JSON.parse(sessionStorage.getItem('abizi_booking')||'null');if(b){const msg=`Hello Abizi Studios, my name is ${b.name}. I just sent a booking request for ${b.service} on ${b.date} at ${b.time}. Please let me know if it is available.`;const a=document.getElementById('twa');a.href=Abizi.waLink(msg);document.getElementById('tmsg').textContent=`Thank you, ${b.name}! Your request for ${b.service} on ${b.date} at ${b.time} has been sent.`}}catch(_){}
+})().catch(e=>{console.error(e);document.getElementById('main').insertAdjacentHTML('afterbegin','<p class="wrap" style="padding-top:9rem">Sorry, something went wrong loading this page. Please refresh.</p>')});</script>
+</body></html>

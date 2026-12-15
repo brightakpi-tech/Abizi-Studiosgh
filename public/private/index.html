@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Client Access | ABIZI STUDIOS</title><meta name="description" content="Private client galleries for ABIZI STUDIOS clients.">
+<meta name="theme-color" content="#0e0a0b"><link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<meta property="og:title" content="Client Access | ABIZI STUDIOS"><meta property="og:description" content="Private client galleries for ABIZI STUDIOS clients."><meta property="og:type" content="website"><meta property="og:image" content="/img/photos/wedding-first-dance.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css"><meta name="robots" content="noindex">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Photographer","name":"ABIZI STUDIOS","slogan":"Capturing Moments. Creating Memories.","telephone":"+233570185207","areaServed":"Ghana"}</script>
+</head><body><a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main"><div class="page-head"><div class="wrap"><h1>Client Access</h1><p>Private galleries are shared only with the clients concerned. Enter the PIN provided by Abizi Studios to view yours.</p></div></div>
+<section style="padding-top:2rem"><div class="wrap"><div class="pin-box" id="pinbox"><form id="pform"><label class="skip" for="pin">PIN</label><div class="pin-row"><input id="pin" autocomplete="off" inputmode="text" maxlength="12" placeholder="PIN" required><button class="btn btn-gold" type="submit">Unlock</button></div><p class="form-msg" id="pmsg" role="status"></p></form>
+<p class="muted" style="margin-top:1.5rem">Don’t have a PIN? <a data-wa="Hello Abizi Studios, I'd like to request a PIN to view my private gallery." href="#">Request one on WhatsApp</a>.</p></div>
+<div id="pv" hidden><div class="s-head"><h2>Your private gallery</h2><p>Tap the heart to mark your favourites, then send your selection to us on WhatsApp.</p></div><div class="masonry" id="pgrid"></div><div class="favbar"><span id="favcount">0 favourites selected</span><a class="btn btn-wa" id="favsend" href="#">Send favourites on WhatsApp</a></div></div></div></section></main>
+<footer id="site-footer"></footer>
+<script src="/js/app.js"></script>
+<script>(async()=>{await Abizi.load();Abizi.chrome();const h=document.getElementById('site-header');const f=()=>h.classList.toggle('solid',scrollY>40);f();addEventListener('scroll',f,{passive:true});
+const esc=Abizi.esc;let items=[],favs=new Set();
+const form=document.getElementById('pform'),msg=document.getElementById('pmsg');
+function upd(){document.getElementById('favcount').textContent=`${favs.size} favourite${favs.size===1?'':'s'} selected`;
+ const names=items.filter(i=>favs.has(i.id)).map(i=>i.title).join(', ');
+ const a=document.getElementById('favsend');a.href=Abizi.waLink(favs.size?`Hello Abizi Studios, these are my favourite photos from my private gallery: ${names}.`:Abizi.GREETING);a.target='_blank';a.rel='noopener'}
+function open(list){items=list;document.getElementById('pinbox').hidden=true;document.getElementById('pv').hidden=false;
+ const g=document.getElementById('pgrid');g.innerHTML=list.map((i,n)=>`<div class="pvwrap"><button class="ph" data-n="${n}" aria-label="View ${esc(i.title)}"><img src="${i.url}" alt="${esc(i.title)}" loading="lazy"></button><button class="fav" data-id="${i.id}" aria-label="Favourite ${esc(i.title)}" aria-pressed="false">♡</button></div>`).join('');
+ const view=list.map(i=>({file:i.url,title:i.title,description:'Private gallery photo'}));const lb=Abizi.lightbox();
+ g.onclick=e=>{const f=e.target.closest('.fav');if(f){const id=f.dataset.id;favs.has(id)?favs.delete(id):favs.add(id);f.classList.toggle('on',favs.has(id));f.textContent=favs.has(id)?'♥':'♡';f.setAttribute('aria-pressed',favs.has(id));upd();return}
+ const b=e.target.closest('.ph');if(b)lb.open(view,+b.dataset.n,b)};upd();scrollTo(0,0)}
+form.addEventListener('submit',async e=>{e.preventDefault();msg.className='form-msg';msg.textContent='Checking…';
+ try{const r=await fetch('/.netlify/functions/private',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({pin:document.getElementById('pin').value.trim()})});
+ const d=await r.json();if(!r.ok){msg.className='form-msg err';msg.textContent=d.error||'That PIN was not recognised.';return}
+ msg.textContent='';open(d.items)}catch(err){msg.className='form-msg err';msg.textContent='Could not connect. Please try again.'}});
+})().catch(e=>{console.error(e);document.getElementById('main').insertAdjacentHTML('afterbegin','<p class="wrap" style="padding-top:9rem">Sorry, something went wrong loading this page. Please refresh.</p>')});</script>
+</body></html>
