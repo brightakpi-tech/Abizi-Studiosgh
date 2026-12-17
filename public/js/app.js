@@ -16,11 +16,12 @@ const Abizi = (() => {
     instagram: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>',
     facebook: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg>',
     tiktok: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.3 1.6 3.7 3.9 3.9v3c-1.4.1-2.6-.3-3.9-1.1v5.9c0 3.7-3 5.9-6 5.3-2.6-.5-4.3-3-3.8-5.6.5-2.8 3.200-4.400 5.800-3.900v3.100c-1.500-.5-3 .3-3.200 1.700-.2 1.400 1 2.600 2.400 2.400 1-.1 1.800-.9 1.800-2.200V3z"/></svg>',
+    youtube: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2a2.500 2.500 0 0 0-1.800-1.800C18.200 5 12 5 12 5s-6.200 0-7.800.4A2.500 2.500 0 0 0 2.400 7.200C2 8.800 2 12 2 12s0 3.200.4 4.800a2.500 2.500 0 0 0 1.800 1.800C5.800 19 12 19 12 19s6.200 0 7.800-.4a2.500 2.500 0 0 0 1.800-1.800c.4-1.600.4-4.800.4-4.800s0-3.200-.4-4.800zM10 15V9l5.200 3z"/></svg>',
     whatsapp: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5a9.4 9.4 0 0 0-8 14.300L2.600 21.500l4.800-1.300A9.400 9.400 0 1 0 12 2.500zm0 1.700a7.700 7.700 0 1 1-3.900 14.400l-.3-.2-2.800.8.8-2.700-.2-.3A7.700 7.700 0 0 1 12 4.200zm-3 3.600c-.2 0-.5.100-.7.400-.3.300-1 1-1 2.400s1 2.800 1.200 3c.1.200 2 3.100 4.900 4.300 2.400 1 2.900.8 3.400.7.500-.1 1.700-.7 1.900-1.400.2-.7.200-1.200.2-1.400-.1-.1-.3-.2-.6-.3l-2-.9c-.3-.1-.5-.1-.7.100l-.9 1.100c-.2.200-.3.200-.6.100-.3-.1-1.200-.4-2.300-1.400-.8-.8-1.400-1.700-1.600-2-.2-.3 0-.4.100-.6l.5-.5c.1-.2.200-.3.300-.5.100-.2 0-.4 0-.5l-.9-2.100c-.2-.6-.5-.5-.7-.5z"/></svg>'
   };
   const socialLinks = () => {
     const s = state.settings; const out = [];
-    [['instagram','Instagram'],['facebook','Facebook'],['tiktok','TikTok']].forEach(([k, label]) => {
+    [['instagram','Instagram'],['tiktok','TikTok'],['youtube','YouTube']].forEach(([k, label]) => {
       const url = s[k + 'Url']; const handle = s[k + 'Handle'] || 'ABIZI STUDIOS';
       out.push(url ? `<a class="social" href="${esc(url)}" target="_blank" rel="noopener" aria-label="${label}: ${esc(handle)}">${SOCIAL_ICONS[k]}<span>${label}</span></a>`
                    : `<span class="social is-pending" title="Profile link coming soon" aria-label="${label}: ${esc(handle)} (link coming soon)">${SOCIAL_ICONS[k]}<span>${label}</span></span>`);
@@ -34,7 +35,7 @@ const Abizi = (() => {
     const isActive = h => h === '/' ? path === '/' : path.startsWith(h.replace(/\/$/, ''));
     document.getElementById('site-header').innerHTML = `
       <div class="bar">
-        <a class="brand" href="/" aria-label="Abizi Studios home"><img src="/img/logo.svg" alt="" width="34" height="34"><span>ABIZI <em>STUDIOS</em></span></a>
+        <a class="brand" href="/" aria-label="Abizi Studios home"><img class="brand-logo" src="/img/logo.png" alt="" width="34" height="48"><span>ABIZI <em>STUDIOS</em></span></a>
         <nav id="nav" aria-label="Main">${NAV.map(([h, l]) => `<a href="${h}" ${isActive(h) ? 'aria-current="page"' : ''}>${l}</a>`).join('')}
           <a class="btn btn-gold nav-cta" href="/booking/">Book a shoot</a></nav>
         <button class="burger" id="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
@@ -42,7 +43,7 @@ const Abizi = (() => {
     document.getElementById('burger').onclick = e => { const o = document.body.classList.toggle('nav-open'); e.currentTarget.setAttribute('aria-expanded', o); };
     document.getElementById('site-footer').innerHTML = `
       <div class="foot-grid">
-        <div><div class="brand foot-brand"><img src="/img/logo.svg" alt="" width="34" height="34"><span>ABIZI <em>STUDIOS</em></span></div>
+        <div><div class="brand foot-brand"><img class="brand-logo" src="/img/logo.png" alt="" width="34" height="48"><span>ABIZI <em>STUDIOS</em></span></div>
           <p class="muted">${esc(s.tagline)}</p><div class="socials">${socialLinks()}</div></div>
         <div><h4>Explore</h4>${NAV.map(([h, l]) => `<a href="${h}">${l}</a>`).join('')}<a href="/booking/">Book a Photoshoot</a></div>
         <div><h4>Galleries</h4>${state.photos.categories.filter(c => state.photos.photos.some(p => p.categories.includes(c.slug))).map(c => `<a href="/gallery/${c.slug}">${esc(c.name)}</a>`).join('')}</div>

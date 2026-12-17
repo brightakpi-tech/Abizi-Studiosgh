@@ -152,3 +152,13 @@ section{padding:clamp(4rem,9vw,7.5rem) 0}
  .hero::after{background:linear-gradient(0deg,rgba(14,10,11,.92) 20%,rgba(58,8,19,.4) 80%)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.brand-logo{height:46px;width:auto}.foot-brand .brand-logo{height:56px}
+.searchbox.has-logo input{padding-left:3.6rem}.searchbox .sb-logo{position:absolute;left:.9rem;top:50%;translate:0 -50%;height:30px;width:auto;opacity:.9;pointer-events:none}
+
+.vid-sec{background:radial-gradient(120% 100% at 50% 0%,var(--burg) 0%,var(--burg-d) 55%,var(--ink) 100%);padding:clamp(3rem,7vw,5.5rem) 0}
+.vid-frame{position:relative;max-width:1080px;margin:0 auto;aspect-ratio:16/9;background:#000;border:1px solid var(--gold);box-shadow:0 24px 70px rgba(0,0,0,.55)}
+.vid-frame video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.vid-unmute{position:absolute;left:1rem;top:1rem;z-index:3;padding:.7rem 1.1rem;font-size:.8rem;animation:pulse 2.2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(184,151,90,.6)}50%{box-shadow:0 0 0 10px rgba(184,151,90,0)}}
+.vid-unmute[hidden]{display:none}

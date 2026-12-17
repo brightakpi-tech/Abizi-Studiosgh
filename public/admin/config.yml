@@ -52,8 +52,8 @@ collections:
           - { label: "Opening hours", name: hours, widget: text }
           - { label: "Instagram username", name: instagramHandle, widget: string }
           - { label: "Instagram profile link", name: instagramUrl, widget: string, required: false }
-          - { label: "Facebook name", name: facebookHandle, widget: string }
-          - { label: "Facebook profile link", name: facebookUrl, widget: string, required: false }
+          - { label: "YouTube channel", name: youtubeHandle, widget: string }
+          - { label: "YouTube channel link", name: youtubeUrl, widget: string, required: false }
           - { label: "TikTok username", name: tiktokHandle, widget: string }
           - { label: "TikTok profile link", name: tiktokUrl, widget: string, required: false }
           - { label: "Homepage banner images", name: heroImages, widget: list, field: { label: Image, name: image, widget: image } }

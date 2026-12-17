@@ -7,16 +7,16 @@
  "address": "Ghana",
  "mapEmbedUrl": "",
  "hours": "Monday \u2013 Saturday: 9:00am \u2013 6:00pm\nSunday: By appointment",
- "instagramHandle": "ABIZI STUDIOS",
- "instagramUrl": "",
- "facebookHandle": "ABIZI STUDIOS",
- "facebookUrl": "",
- "tiktokHandle": "ABIZI STUDIOS",
- "tiktokUrl": "",
+ "instagramHandle": "@abizi_studios",
+ "instagramUrl": "https://www.instagram.com/abizi_studios",
+ "tiktokHandle": "@abizi_studios",
+ "tiktokUrl": "https://www.tiktok.com/@abizi_studios",
  "heroImages": [
   "/img/photos/family-in-white.jpg",
   "/img/photos/wedding-guests-celebration.jpg",
   "/img/photos/birthday-blue-satin-studio.jpg",
   "/img/photos/christmas-family-shoot.jpg"
- ]
+ ],
+ "youtubeHandle": "@abizidigitalstudio",
+ "youtubeUrl": "https://youtube.com/@abizidigitalstudio"
 }

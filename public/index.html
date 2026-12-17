@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ABIZI STUDIOS | Luxury Photography in Ghana</title><meta name="description" content="ABIZI STUDIOS: wedding, graduation, birthday, baby, family and portrait photography in Ghana. Capturing Moments. Creating Memories.">
-<meta name="theme-color" content="#0e0a0b"><link rel="icon" href="/img/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0e0a0b"><link rel="icon" href="/img/logo.png" type="image/png">
 <meta property="og:title" content="ABIZI STUDIOS | Luxury Photography in Ghana"><meta property="og:description" content="ABIZI STUDIOS: wedding, graduation, birthday, baby, family and portrait photography in Ghana. Capturing Moments. Creating Memories."><meta property="og:type" content="website"><meta property="og:image" content="/img/photos/wedding-first-dance.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -15,6 +15,10 @@
 <p class="lead">ABIZI STUDIOS is a Ghanaian photography studio for weddings, graduations, birthdays, portraits and the milestones in between.</p>
 <div class="hero-btns"><a class="btn btn-gold" href="/gallery/">Explore our gallery</a><a class="btn" href="/services/">View our services</a><a class="btn" href="/booking/">Book a photoshoot</a><a class="btn btn-wa" data-wa="greeting">Contact us on WhatsApp</a></div></div>
 <div class="hero-dots" id="dots"></div></section>
+<section class="vid-sec" id="video" aria-label="Christmas video"><div class="wrap"><div class="s-head center"><h2>Season’s Greetings from Abizi Studios</h2><div class="rule"></div></div>
+<div class="vid-frame"><video id="feat" muted autoplay playsinline preload="auto" controls controlslist="nodownload noremoteplayback" disablepictureinpicture poster="/video/christmas-poster.jpg"><source src="/video/christmas.mp4" type="video/mp4"></video>
+<button class="btn btn-gold vid-unmute" id="unmute" type="button" hidden>🔊 Tap for sound</button></div></div></section>
+
 
 <section><div class="wrap intro"><div><h2>Welcome to Abizi Studios</h2><div class="rule"></div>
 <p>We believe the best photographs feel like you on your best day: relaxed, radiant and unmistakably yours.</p>
@@ -62,6 +66,17 @@ ts2.innerHTML=ts.map((t,i)=>`<div class="tq ${i?'':'on'}">${t.photo?`<img src="$
 const q=[...ts2.children],td=document.getElementById('tdots');td.innerHTML=q.length>1?q.map((_,i)=>`<button aria-label="Review ${i+1}"></button>`).join(''):'';const tb=[...td.children];
 let ci=0;const sh=n=>{ci=n;q.forEach((e,i)=>e.classList.toggle('on',i===n));tb.forEach((d,i)=>d.classList.toggle('on',i===n))};sh(0);tb.forEach((b,i)=>b.onclick=()=>sh(i));
 if(q.length>1)setInterval(()=>sh((ci+1)%q.length),8000)}
+
+/* featured video: autoplay, sound on first interaction, pause when off-screen */
+const v=document.getElementById('feat'),um=document.getElementById('unmute');let userPaused=false,visible=true;
+const sync=()=>{um.hidden=!v.muted};
+v.muted=false;v.play().then(sync).catch(()=>{v.muted=true;v.play().catch(()=>{});sync()});
+um.onclick=()=>{v.muted=false;v.volume=1;v.play();sync()};
+['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(v.muted){v.muted=false;sync()}},{once:true,passive:true}));
+v.addEventListener('volumechange',sync);
+v.addEventListener('pause',()=>{if(!v.ended&&visible)userPaused=true});
+v.addEventListener('play',()=>{userPaused=false});
+new IntersectionObserver(es=>{es.forEach(e=>{visible=e.isIntersecting;if(!e.isIntersecting){v.pause();userPaused=false}else if(!userPaused&&!v.ended)v.play().catch(()=>{})})},{threshold:.35}).observe(v);
 
 })().catch(e=>{console.error(e);document.getElementById('main').insertAdjacentHTML('afterbegin','<p class="wrap" style="padding-top:9rem">Sorry, something went wrong loading this page. Please refresh.</p>')});</script>
 </body></html>

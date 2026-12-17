@@ -84,6 +84,16 @@
    "slug": "christmas",
    "name": "Christmas",
    "blurb": "Festive seasonal family sessions."
+  },
+  {
+   "slug": "men",
+   "name": "Men",
+   "blurb": "Portraits and styled shoots for the gentlemen."
+  },
+  {
+   "slug": "music",
+   "name": "Music & Art",
+   "blurb": "Creative, editorial and artist shoots."
   }
  ],
  "photos": [
@@ -167,7 +177,8 @@
    "description": "A graduate in a three-piece suit and kente stole beams with pride.",
    "categories": [
     "graduation",
-    "portraits"
+    "portraits",
+    "men"
    ],
    "keywords": "graduation graduate male man cap gown kente stole suit university pictures"
   },
@@ -248,7 +259,8 @@
    "description": "A sharp studio portrait of a man in a crystal-embellished blazer.",
    "categories": [
     "portraits",
-    "branding"
+    "branding",
+    "men"
    ],
    "keywords": "male man portrait studio suit blazer crystals watch headshot branding"
   },
@@ -263,6 +275,187 @@
     "family"
    ],
    "keywords": "christmas family xmas tree gifts pyjamas mother sons festive holiday"
+  },
+  {
+   "id": "christmas-boy-tree",
+   "file": "/img/photos/christmas-boy-tree.jpg",
+   "thumb": "/img/thumbs/christmas-boy-tree.jpg",
+   "title": "Christmas Tree Helper",
+   "description": "A little boy in teal hangs a bauble on the tree in a festive studio set.",
+   "categories": [
+    "christmas"
+   ],
+   "keywords": "christmas boy baby kid child tree gifts festive male"
+  },
+  {
+   "id": "prewedding-red-and-white",
+   "file": "/img/photos/prewedding-red-and-white.jpg",
+   "thumb": "/img/thumbs/prewedding-red-and-white.jpg",
+   "title": "Love in Red",
+   "description": "A pre-wedding portrait of a couple nose to nose against grey drapes.",
+   "categories": [
+    "pre-wedding",
+    "couple"
+   ],
+   "keywords": "pre-wedding prewedding couple love red white romantic studio"
+  },
+  {
+   "id": "men-white-agbada-cane",
+   "file": "/img/photos/men-white-agbada-cane.jpg",
+   "thumb": "/img/thumbs/men-white-agbada-cane.jpg",
+   "title": "Royal in White",
+   "description": "A distinguished man in a crystal-studded white agbada with gold cane.",
+   "categories": [
+    "men",
+    "portraits",
+    "birthday"
+   ],
+   "keywords": "male man men agbada white cane traditional gentleman birthday"
+  },
+  {
+   "id": "wedding-bridesmaids-ring",
+   "file": "/img/photos/wedding-bridesmaids-ring.jpg",
+   "thumb": "/img/thumbs/wedding-bridesmaids-ring.jpg",
+   "title": "The Ring Reveal",
+   "description": "The bride shows her ring to joyful bridesmaids in red satin.",
+   "categories": [
+    "wedding"
+   ],
+   "keywords": "wedding bride bridesmaids ring red outdoor road friends female women"
+  },
+  {
+   "id": "birthday-ankara-step",
+   "file": "/img/photos/birthday-ankara-step.jpg",
+   "thumb": "/img/thumbs/birthday-ankara-step.jpg",
+   "title": "Ankara and Pearls",
+   "description": "A birthday studio portrait in a pearl-trimmed Ankara dress, one foot on a block.",
+   "categories": [
+    "birthday",
+    "portraits"
+   ],
+   "keywords": "birthday female woman girl ankara print heels studio"
+  },
+  {
+   "id": "music-conversation-duo",
+   "file": "/img/photos/music-conversation-duo.jpg",
+   "thumb": "/img/thumbs/music-conversation-duo.jpg",
+   "title": "Between the Notes",
+   "description": "A moody editorial of two creatives mid-conversation against teal curtains.",
+   "categories": [
+    "music",
+    "portraits"
+   ],
+   "keywords": "music musician artist art creative editorial duo male female man woman"
+  },
+  {
+   "id": "baby-girl-one-balloons",
+   "file": "/img/photos/baby-girl-one-balloons.jpg",
+   "thumb": "/img/thumbs/baby-girl-one-balloons.jpg",
+   "title": "Turning One",
+   "description": "A one-year-old in white tulle beneath a red and white balloon arch.",
+   "categories": [
+    "baby",
+    "birthday"
+   ],
+   "keywords": "baby girl first birthday one year balloons red white indoor cute"
+  },
+  {
+   "id": "maternity-olive-dress",
+   "file": "/img/photos/maternity-olive-dress.jpg",
+   "thumb": "/img/thumbs/maternity-olive-dress.jpg",
+   "title": "Expecting Joy",
+   "description": "A glowing mum-to-be in an olive knit dress cradles her bump.",
+   "categories": [
+    "maternity",
+    "portraits"
+   ],
+   "keywords": "maternity pregnant pregnancy bump mother female woman expecting"
+  },
+  {
+   "id": "traditional-blue-couple",
+   "file": "/img/photos/traditional-blue-couple.jpg",
+   "thumb": "/img/thumbs/traditional-blue-couple.jpg",
+   "title": "Blue Heritage",
+   "description": "A couple in matching blue hand-woven attire, photographed outdoors.",
+   "categories": [
+    "traditional",
+    "wedding",
+    "couple"
+   ],
+   "keywords": "traditional wedding couple blue aso oke henna outdoor engagement"
+  },
+  {
+   "id": "traditional-purple-kente",
+   "file": "/img/photos/traditional-purple-kente.jpg",
+   "thumb": "/img/thumbs/traditional-purple-kente.jpg",
+   "title": "Purple Kente Queen",
+   "description": "A woman in purple kente and beaded jewellery strikes a graceful pose.",
+   "categories": [
+    "traditional",
+    "portraits"
+   ],
+   "keywords": "kente traditional purple beads ghanaian female woman heritage"
+  },
+  {
+   "id": "wedding-bride-groom-embrace",
+   "file": "/img/photos/wedding-bride-groom-embrace.jpg",
+   "thumb": "/img/thumbs/wedding-bride-groom-embrace.jpg",
+   "title": "Held Close",
+   "description": "A bride in lace looks into the lens as her groom holds her, bouquet behind his back.",
+   "categories": [
+    "wedding",
+    "couple"
+   ],
+   "keywords": "wedding bride groom embrace couple bouquet tulips lace blue suit outdoor"
+  },
+  {
+   "id": "birthday-military-portrait",
+   "file": "/img/photos/birthday-military-portrait.jpg",
+   "thumb": "/img/thumbs/birthday-military-portrait.jpg",
+   "title": "Standing Tall",
+   "description": "A powerful studio portrait in Ghana camouflage uniform and beret.",
+   "categories": [
+    "birthday",
+    "portraits"
+   ],
+   "keywords": "military uniform soldier camouflage ghana beret female woman indoor birthday"
+  },
+  {
+   "id": "prewedding-pink-and-cream",
+   "file": "/img/photos/prewedding-pink-and-cream.jpg",
+   "thumb": "/img/thumbs/prewedding-pink-and-cream.jpg",
+   "title": "Together in Soft Pink",
+   "description": "A warm pre-wedding portrait of a couple in coordinating pink and cream.",
+   "categories": [
+    "pre-wedding",
+    "couple"
+   ],
+   "keywords": "pre-wedding prewedding couple pink cream night outdoor love"
+  },
+  {
+   "id": "traditional-kente-couple",
+   "file": "/img/photos/traditional-kente-couple.jpg",
+   "thumb": "/img/thumbs/traditional-kente-couple.jpg",
+   "title": "Kente Engagement",
+   "description": "A couple in red and gold kente and beaded corset, photographed at their doorstep.",
+   "categories": [
+    "traditional",
+    "wedding",
+    "couple"
+   ],
+   "keywords": "traditional kente couple engagement wedding red gold beads ghanaian"
+  },
+  {
+   "id": "outdoor-birthday-motorbike",
+   "file": "/img/photos/outdoor-birthday-motorbike.jpg",
+   "thumb": "/img/thumbs/outdoor-birthday-motorbike.jpg",
+   "title": "Night Rider",
+   "description": "A birthday outdoor shoot with a platinum-blonde look on a sport bike.",
+   "categories": [
+    "outdoor",
+    "birthday"
+   ],
+   "keywords": "outdoor birthday motorbike motorcycle bike night leather blonde female woman"
   }
  ]
 }
