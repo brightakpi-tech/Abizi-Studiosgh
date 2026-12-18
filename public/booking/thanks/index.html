@@ -14,6 +14,10 @@
 <footer id="site-footer"></footer>
 <script src="/js/app.js"></script>
 <script>(async()=>{await Abizi.load();Abizi.chrome();const h=document.getElementById('site-header');const f=()=>h.classList.toggle('solid',scrollY>40);f();addEventListener('scroll',f,{passive:true});
-try{const b=JSON.parse(sessionStorage.getItem('abizi_booking')||'null');if(b){const msg=`Hello Abizi Studios, my name is ${b.name}. I just sent a booking request for ${b.service} on ${b.date} at ${b.time}. Please let me know if it is available.`;const a=document.getElementById('twa');a.href=Abizi.waLink(msg);document.getElementById('tmsg').textContent=`Thank you, ${b.name}! Your request for ${b.service} on ${b.date} at ${b.time} has been sent.`}}catch(_){}
+try{const b=JSON.parse(sessionStorage.getItem('abizi_booking')||'null');
+if(b){const url=Abizi.waLink(b.msg);const a=document.getElementById('twa');a.href=url;a.target='_blank';a.rel='noopener';a.textContent='Send booking on WhatsApp';
+document.getElementById('tmsg').textContent=`Thank you, ${b.name}! Opening WhatsApp so you can send your ${b.service} request for ${b.date} at ${b.time}. If it does not open, tap the green button.`;
+if(new URLSearchParams(location.search).get('go')==='1')setTimeout(()=>{location.href=url},1200)}
+else{document.getElementById('tmsg').textContent='Tap below to message us on WhatsApp.'}}catch(_){}
 })().catch(e=>{console.error(e);document.getElementById('main').insertAdjacentHTML('afterbegin','<p class="wrap" style="padding-top:9rem">Sorry, something went wrong loading this page. Please refresh.</p>')});</script>
 </body></html>

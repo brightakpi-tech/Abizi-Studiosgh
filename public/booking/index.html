@@ -12,22 +12,28 @@
 <main id="main"><div class="page-head"><div class="wrap"><h1>Book a Photoshoot</h1><p>Send us your preferred date and time. Your booking is only confirmed once Abizi Studios approves it. We will contact you to confirm, suggest a new time or discuss alternatives.</p></div></div>
 <section style="padding-top:2rem"><div class="wrap"><form class="form" name="booking" method="POST" action="/booking/thanks/" data-netlify="true" data-netlify-honeypot="bot-field" id="bform">
 <input type="hidden" name="form-name" value="booking"><p class="hp"><label>Leave empty <input name="bot-field"></label></p>
-<label>Photography service<select name="service" id="service" required><option value="">Select a service…</option><option value="Photography">Photography</option><option value="Videography">Videography</option><option value="Wedding Coverage">Wedding Coverage</option><option value="Graduation Photography">Graduation Photography</option><option value="Birthday Photography">Birthday Photography</option><option value="Studio Portraits">Studio Portraits</option><option value="Outdoor Photoshoots">Outdoor Photoshoots</option><option value="Maternity & Baby Photography">Maternity & Baby Photography</option><option value="Family Photography">Family Photography</option><option value="Corporate Photography">Corporate Photography</option><option value="Professional Photo Printing">Professional Photo Printing</option></select></label>
+<label>Photography service<select name="service" id="service" required><option value="">Select a service…</option><option value="Photography">Photography</option><option value="Videography">Videography</option><option value="Wedding Coverage">Wedding Coverage</option><option value="Graduation Photography">Graduation Photography</option><option value="Birthday Photography">Birthday Photography</option><option value="Studio Portraits">Studio Portraits</option><option value="Outdoor Photoshoots">Outdoor Photoshoots</option><option value="Maternity & Baby Photography">Maternity & Baby Photography</option><option value="Family Photography">Family Photography</option><option value="Corporate Photography">Corporate Photography</option><option value="Professional Photo Printing">Professional Photo Printing</option><option value="Christmas Shoot">Christmas Shoot</option><option value="Other / Not sure">Other / Not sure</option></select></label>
 <div class="two"><label>Preferred date<input type="date" name="date" id="date" required></label><label>Preferred time<select name="time" required><option value="">Select a time…</option><option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option><option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option><option>3:00 PM</option><option>4:00 PM</option><option>5:00 PM</option></select></label></div>
 <div class="two"><label>Full name<input name="name" autocomplete="name" required></label><label>Phone / WhatsApp number<input type="tel" name="phone" autocomplete="tel" required placeholder="e.g. 0241234567"></label></div>
 <label>Email address<input type="email" name="email" autocomplete="email" required></label>
 <div class="two"><label>Preferred location<select name="location" required><option value="">Select…</option><option>Abizi Studios (in studio)</option><option>Outdoor / my chosen location</option><option>Event venue</option><option>Not sure yet</option></select></label><label>Location details (optional)<input name="location_details" placeholder="Area, venue or address"></label></div>
 <label>Special requests<textarea name="requests" placeholder="Outfits, theme, number of people, anything we should know…"></textarea></label>
-<button class="btn btn-gold" type="submit">Submit booking request</button><p class="form-msg" role="status"></p>
-<p class="note">Submitting this form sends a request only. It does not reserve the date until you hear back from us.</p></form></div></section></main>
+<button class="btn btn-gold" type="submit">Send booking request on WhatsApp</button><p class="form-msg" role="status"></p>
+<p class="note">Your request opens in WhatsApp with all your details filled in. Just press send. The date is not reserved until Abizi Studios confirms it.</p></form></div></section></main>
 <footer id="site-footer"></footer>
 <script src="/js/app.js"></script>
 <script>(async()=>{await Abizi.load();Abizi.chrome();const h=document.getElementById('site-header');const f=()=>h.classList.toggle('solid',scrollY>40);f();addEventListener('scroll',f,{passive:true});
 const p=new URLSearchParams(location.search);const m={photography:'Photography',videography:'Videography',wedding:'Wedding Coverage',graduation:'Graduation Photography',birthday:'Birthday Photography',portraits:'Studio Portraits',outdoor:'Outdoor Photoshoots',baby:'Maternity & Baby Photography',family:'Family Photography',corporate:'Corporate Photography',printing:'Professional Photo Printing'};
 if(p.get('service')&&m[p.get('service')])document.getElementById('service').value=m[p.get('service')];
 const d=document.getElementById('date');d.min=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10);
-document.getElementById('bform').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const fd=new FormData(f);
-try{sessionStorage.setItem('abizi_booking',JSON.stringify({name:fd.get('name'),service:fd.get('service'),date:fd.get('date'),time:fd.get('time')}))}catch(_){}
-Abizi.submitForm(f,'/booking/thanks/')});
+document.getElementById('bform').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;const fd=new FormData(f);
+const g=k=>(fd.get(k)||'').toString().trim();
+const lines=['Hello Abizi Studios, I would like to request a booking:','',`Service: ${g('service')}`,`Date: ${g('date')}`,`Time: ${g('time')}`,`Name: ${g('name')}`,`Phone: ${g('phone')}`,`Email: ${g('email')}`,`Location: ${g('location')}${g('location_details')?' ('+g('location_details')+')':''}`,`Special requests: ${g('requests')||'None'}`,'','Please confirm availability. Thank you!'];
+const msg=lines.join('\n');
+try{sessionStorage.setItem('abizi_booking',JSON.stringify({name:g('name'),service:g('service'),date:g('date'),time:g('time'),msg}))}catch(_){}
+const btn=f.querySelector('[type=submit]');btn.disabled=true;btn.textContent='Preparing…';
+// Best-effort copy to the Netlify Forms dashboard. Never blocks the WhatsApp step.
+try{const ctl=new AbortController();setTimeout(()=>ctl.abort(),2500);await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString(),signal:ctl.signal})}catch(_){}
+location.href='/booking/thanks/?go=1'});
 })().catch(e=>{console.error(e);document.getElementById('main').insertAdjacentHTML('afterbegin','<p class="wrap" style="padding-top:9rem">Sorry, something went wrong loading this page. Please refresh.</p>')});</script>
 </body></html>
