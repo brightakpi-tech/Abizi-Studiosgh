@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Photoshoot Packages | ABIZI STUDIOS</title><meta name="description" content="Photoshoot packages from ABIZI STUDIOS. Request the password to view our price list.">
+<meta name="theme-color" content="#0e0a0b"><link rel="icon" href="/img/logo.png" type="image/png">
+<meta property="og:title" content="Photoshoot Packages | ABIZI STUDIOS"><meta property="og:description" content="Contact ABIZI STUDIOS on WhatsApp +233570185207, by email or through our contact form."><meta property="og:type" content="website"><meta property="og:image" content="/img/photos/wedding-first-dance.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Photographer","name":"ABIZI STUDIOS","slogan":"Capturing Moments. Creating Memories.","telephone":"+233570185207","areaServed":"Ghana"}</script>
+<meta name="robots" content="noindex"></head><body><a class="skip" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main"><div class="page-head"><div class="wrap"><h1>Photoshoot Packages</h1><p id="pkintro">Our price list is shared with clients on request. Enter your password to view the packages.</p></div></div>
+<section style="padding-top:2rem"><div class="wrap"><div class="pin-box" id="pkgate"><form id="pkform"><label class="skip" for="pkpw">Password</label><div class="pin-row"><input id="pkpw" type="password" autocomplete="off" placeholder="Password" required style="letter-spacing:.15em;text-transform:none"><button class="btn btn-gold" type="submit">View packages</button></div><p class="form-msg" id="pkmsg" role="status"></p></form>
+<p class="muted" style="margin-top:1.5rem">Don’t have the password? <a data-wa="Hello Abizi Studios, I would like to see your photoshoot packages. Please send me the password." href="#">Request it on WhatsApp</a>.</p></div>
+<div id="pkview" hidden></div></div></section></main>
+<footer id="site-footer"></footer>
+<script src="/js/app.js"></script>
+<script>(async()=>{await Abizi.load();Abizi.chrome();const h=document.getElementById('site-header');const f=()=>h.classList.toggle('solid',scrollY>40);f();addEventListener('scroll',f,{passive:true});
+const esc=Abizi.esc;const gate=document.getElementById('pkgate'),view=document.getElementById('pkview'),msg=document.getElementById('pkmsg');
+const money=n=>'GHC'+Number(n).toLocaleString('en-US');
+const tier=(t,img,pos,g)=>`<article class="pk-card"><div class="pk-img"><img src="${img}" alt="${esc(g)} – ${esc(t.title)}" loading="lazy" style="object-position:${pos}"></div><div class="pk-body"><h4>${esc(t.title)}</h4>
+<ul class="pk-rows">${t.rows.map(r=>`<li><span><strong>${esc(r.shots)}</strong> · ${esc(r.outfits)}${r.limit?`<small>${esc(r.limit)}</small>`:''}</span><b>${money(r.price)}</b></li>`).join('')}</ul>
+<ul class="pk-notes">${t.notes.map(n=>`<li>${esc(n)}</li>`).join('')}</ul>
+<a class="btn btn-wa pk-btn" target="_blank" rel="noopener" href="${Abizi.waLink(`Hello Abizi Studios, I'm interested in the ${g} – ${t.title} package. Please share availability.`)}">Book this package</a></div></article>`;
+function render(d){
+ const s=Abizi.state.settings;
+ view.innerHTML=`<div class="pk-nav">${d.groups.map(g=>`<a class="chip" href="#pk-${g.id}">${esc(g.title)}</a>`).join('')}<a class="chip" href="#pk-terms">Terms &amp; Conditions</a></div>`+
+ d.groups.map(g=>`<section class="pk-group" id="pk-${g.id}"><h2>${esc(g.title)}</h2><div class="rule"></div><div class="pk-grid">${tier(g.studio,g.studioImg,'50% 25%',g.title)}${tier(g.outdoor,g.outdoorImg,'50% 20%',g.title)}</div></section>`).join('')+
+ `<section class="pk-group" id="pk-terms"><h2>Terms &amp; Conditions</h2><div class="rule"></div><ol class="pk-terms">${d.terms.map(t=>`<li>${esc(t).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')}</li>`).join('')}</ol><p class="note">${esc(d.termsNote)}</p></section>
+ <section class="pk-group pk-close"><img class="brand-logo" src="/img/logo.png" alt="Abizi" style="height:90px;margin:0 auto 1rem"><h2>Photoshoot Package</h2><div class="rule"></div><div class="socials" style="justify-content:center">${Abizi.socialLinks()}</div>${s.email?`<p style="margin-top:1rem"><a href="mailto:${esc(s.email)}">${esc(s.email)}</a></p>`:''}<p style="margin-top:1.5rem"><a class="btn btn-wa" href="${Abizi.waLink()}" target="_blank" rel="noopener">Chat on WhatsApp</a></p></section>`;
+ gate.hidden=true;view.hidden=false;document.getElementById('pkintro').textContent='Pick a package below, then book it on WhatsApp. Prices are in Ghana cedis (GHC).';scrollTo(0,0)}
+async function unlock(pw,silent){
+ try{const r=await fetch('/.netlify/functions/packages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:pw})});
+ const d=await r.json();if(!r.ok){if(!silent){msg.className='form-msg err';msg.textContent=d.error||'Incorrect password.'}sessionStorage.removeItem('abizi_pk');return}
+ try{sessionStorage.setItem('abizi_pk',pw)}catch(_){}msg.textContent='';render(d)}
+ catch(e){if(!silent){msg.className='form-msg err';msg.textContent='Could not connect. Please try again.'}}}
+document.getElementById('pkform').addEventListener('submit',e=>{e.preventDefault();msg.className='form-msg';msg.textContent='Checking…';unlock(document.getElementById('pkpw').value.trim())});
+try{const s=sessionStorage.getItem('abizi_pk');if(s)unlock(s,true)}catch(_){}
+
+})().catch(e=>{console.error(e);document.getElementById('main').insertAdjacentHTML('afterbegin','<p class="wrap" style="padding-top:9rem">Sorry, something went wrong loading this page. Please refresh.</p>')});</script>
+</body></html>

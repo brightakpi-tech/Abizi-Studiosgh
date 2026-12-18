@@ -1,0 +1,396 @@
+{
+ "groups": [
+  {
+   "id": "portraits",
+   "title": "Portrait Shoots",
+   "studioImg": "/img/photos/traditional-purple-kente.jpg",
+   "outdoorImg": "/img/photos/men-white-agbada-cane.jpg",
+   "studio": {
+    "title": "Studio Shot",
+    "sub": null,
+    "rows": [
+     {
+      "shots": "4 Shot",
+      "outfits": "1 Outfit",
+      "price": 350,
+      "limit": ""
+     },
+     {
+      "shots": "8 Shot",
+      "outfits": "1-2 Outfits",
+      "price": 500,
+      "limit": ""
+     },
+     {
+      "shots": "10 Shot",
+      "outfits": "1-3 Outfits",
+      "price": 650,
+      "limit": ""
+     }
+    ],
+    "notes": [
+     "GHC80 for Extra Retouch Image",
+     "GHC350 for all Images (30 for 1 Raw Image)",
+     "GHC30 for Extra Outfit",
+     "GHC30 for Extra Head"
+    ]
+   },
+   "outdoor": {
+    "title": "Outdoor Shot",
+    "sub": null,
+    "rows": [
+     {
+      "shots": "5 Shot",
+      "outfits": "1-2 Outfits",
+      "price": 600,
+      "limit": ""
+     },
+     {
+      "shots": "8 Shot",
+      "outfits": "1-3 Outfits",
+      "price": 850,
+      "limit": ""
+     },
+     {
+      "shots": "12 Shot",
+      "outfits": "1-4 Outfits",
+      "price": 1100,
+      "limit": ""
+     }
+    ],
+    "notes": [
+     "GHC100 for Extra Retouch Image",
+     "GHC600 for all Images (60 for 1 Raw Image)",
+     "GHC30 for Extra Outfit",
+     "GHC30 for Extra Head"
+    ]
+   }
+  },
+  {
+   "id": "baby",
+   "title": "Baby Shoots",
+   "studioImg": "/img/photos/baby-girl-rose-skirt.jpg",
+   "outdoorImg": "/img/photos/baby-girl-floral-tulle.jpg",
+   "studio": {
+    "title": "Baby Studio Shot",
+    "sub": null,
+    "rows": [
+     {
+      "shots": "5 Shot",
+      "outfits": "1-2 Outfits",
+      "price": 400,
+      "limit": ""
+     },
+     {
+      "shots": "8 Shot",
+      "outfits": "1-3 Outfits",
+      "price": 650,
+      "limit": ""
+     },
+     {
+      "shots": "12 Shot",
+      "outfits": "1-4 Outfits",
+      "price": 800,
+      "limit": ""
+     }
+    ],
+    "notes": [
+     "GHC80 for Extra Retouch Image",
+     "GHC350 for all Images (30 for 1 Raw Image)",
+     "GHC30 for Extra Outfit",
+     "GHC30 for Extra Head"
+    ]
+   },
+   "outdoor": {
+    "title": "Outdoor Shot",
+    "sub": null,
+    "rows": [
+     {
+      "shots": "5 Shot",
+      "outfits": "1-2 Outfits",
+      "price": 600,
+      "limit": ""
+     },
+     {
+      "shots": "8 Shot",
+      "outfits": "1-3 Outfits",
+      "price": 850,
+      "limit": ""
+     },
+     {
+      "shots": "12 Shot",
+      "outfits": "1-4 Outfits",
+      "price": 1000,
+      "limit": ""
+     }
+    ],
+    "notes": [
+     "GHC100 for Extra Retouch Image",
+     "GHC500 for all Images (50 for 1 Raw Image)",
+     "GHC30 for Extra Outfit",
+     "GHC30 for Extra Head"
+    ]
+   }
+  },
+  {
+   "id": "kids",
+   "title": "Kids Shoots",
+   "studioImg": "/img/photos/baby-girl-one-balloons.jpg",
+   "outdoorImg": "/img/photos/christmas-boy-tree.jpg",
+   "studio": {
+    "title": "Kids Studio Shot",
+    "sub": null,
+    "rows": [
+     {
+      "shots": "4 Shot",
+      "outfits": "1 Outfit",
+      "price": 350,
+      "limit": ""
+     },
+     {
+      "shots": "8 Shot",
+      "outfits": "1-2 Outfits",
+      "price": 550,
+      "limit": ""
+     },
+     {
+      "shots": "10 Shot",
+      "outfits": "1-3 Outfits",
+      "price": 700,
+      "limit": ""
+     }
+    ],
+    "notes": [
+     "GHC80 for Extra Retouch Image",
+     "GHC350 for all Images (30 for 1 Raw Image)",
+     "GHC30 for Extra Outfit",
+     "GHC30 for Extra Head"
+    ]
+   },
+   "outdoor": {
+    "title": "Outdoor Shot",
+    "sub": null,
+    "rows": [
+     {
+      "shots": "5 Shot",
+      "outfits": "1-2 Outfits",
+      "price": 550,
+      "limit": ""
+     },
+     {
+      "shots": "8 Shot",
+      "outfits": "1-3 Outfits",
+      "price": 800,
+      "limit": ""
+     },
+     {
+      "shots": "12 Shot",
+      "outfits": "1-4 Outfits",
+      "price": 950,
+      "limit": ""
+     }
+    ],
+    "notes": [
+     "GHC100 for Extra Retouch Image",
+     "GHC500 for all Images (50 for 1 Raw Image)",
+     "GHC30 for Extra Outfit",
+     "GHC30 for Extra Head"
+    ]
+   }
+  },
+  {
+   "id": "prewedding",
+   "title": "Pre-Wedding Shoots",
+   "studioImg": "/img/photos/prewedding-pink-and-cream.jpg",
+   "outdoorImg": "/img/photos/prewedding-red-and-white.jpg",
+   "studio": {
+    "title": "Pre-Wedding Studio Shot",
+    "sub": null,
+    "rows": [
+     {
+      "shots": "4 Shot",
+      "outfits": "1 Outfit",
+      "price": 450,
+      "limit": ""
+     },
+     {
+      "shots": "8 Shot",
+      "outfits": "1-2 Outfits",
+      "price": 650,
+      "limit": ""
+     },
+     {
+      "shots": "10 Shot",
+      "outfits": "1-3 Outfits",
+      "price": 750,
+      "limit": ""
+     }
+    ],
+    "notes": [
+     "GHC90 for Extra Retouch Image",
+     "GHC350 for all Images (30 for 1 Raw Image)",
+     "GHC30 for Extra Outfit",
+     "GHC30 for Extra Head"
+    ]
+   },
+   "outdoor": {
+    "title": "Outdoor Shot",
+    "sub": null,
+    "rows": [
+     {
+      "shots": "4 Shot",
+      "outfits": "1 Outfit",
+      "price": 600,
+      "limit": ""
+     },
+     {
+      "shots": "8 Shot",
+      "outfits": "1-2 Outfits",
+      "price": 850,
+      "limit": ""
+     },
+     {
+      "shots": "10 Shot",
+      "outfits": "1-3 Outfits",
+      "price": 1100,
+      "limit": ""
+     }
+    ],
+    "notes": [
+     "GHC120 for Extra Retouch Image",
+     "GHC550 for all Images (55 for 1 Raw Image)",
+     "GHC30 for Extra Outfit",
+     "GHC30 for Extra Head"
+    ]
+   }
+  },
+  {
+   "id": "family",
+   "title": "Family Shoots",
+   "studioImg": "/img/photos/family-in-white.jpg",
+   "outdoorImg": "/img/photos/wedding-bridesmaids-ring.jpg",
+   "studio": {
+    "title": "Family Studio Shot",
+    "sub": null,
+    "rows": [
+     {
+      "shots": "4 Shot",
+      "outfits": "1 Outfit",
+      "price": 500,
+      "limit": "Max. of 3-4 Person"
+     },
+     {
+      "shots": "8 Shot",
+      "outfits": "1-2 Outfits",
+      "price": 950,
+      "limit": "Max. of 3-5 Person"
+     }
+    ],
+    "notes": [
+     "GHC110 for Extra Retouch Image",
+     "GHC350 for all Images (30 for 1 Raw Image)",
+     "GHC30 for Extra Outfit",
+     "GHC30 for Extra Head"
+    ]
+   },
+   "outdoor": {
+    "title": "Outdoor Shot",
+    "sub": null,
+    "rows": [
+     {
+      "shots": "4 Shot",
+      "outfits": "1 Outfit",
+      "price": 750,
+      "limit": "Max. of 3-4 Person"
+     },
+     {
+      "shots": "8 Shot",
+      "outfits": "1-2 Outfits",
+      "price": 1200,
+      "limit": "Max. of 3-6 Person"
+     }
+    ],
+    "notes": [
+     "GHC180 for Extra Retouch Image",
+     "GHC600 for all Images (60 for 1 Raw Image)",
+     "GHC30 for Extra Outfit",
+     "GHC30 for Extra Head"
+    ]
+   }
+  },
+  {
+   "id": "maternity",
+   "title": "Maternity Shoots",
+   "studioImg": "/img/photos/maternity-olive-dress.jpg",
+   "outdoorImg": "/img/photos/maternity-olive-dress.jpg",
+   "studio": {
+    "title": "Maternity Studio Shot",
+    "sub": null,
+    "rows": [
+     {
+      "shots": "4 Shot",
+      "outfits": "1 Outfit",
+      "price": 400,
+      "limit": ""
+     },
+     {
+      "shots": "8 Shot",
+      "outfits": "1-2 Outfits",
+      "price": 650,
+      "limit": ""
+     },
+     {
+      "shots": "10 Shot",
+      "outfits": "1-3 Outfits",
+      "price": 750,
+      "limit": ""
+     }
+    ],
+    "notes": [
+     "GHC120 for Extra Retouch Image",
+     "GHC550 for all Images (55 for 1 Raw Image)",
+     "GHC30 for Extra Outfit",
+     "GHC30 for Extra Head"
+    ]
+   },
+   "outdoor": {
+    "title": "Outdoor Shot",
+    "sub": null,
+    "rows": [
+     {
+      "shots": "4 Shot",
+      "outfits": "1 Outfit",
+      "price": 600,
+      "limit": ""
+     },
+     {
+      "shots": "8 Shot",
+      "outfits": "1-2 Outfits",
+      "price": 850,
+      "limit": ""
+     },
+     {
+      "shots": "10 Shot",
+      "outfits": "1-3 Outfits",
+      "price": 1000,
+      "limit": ""
+     }
+    ],
+    "notes": [
+     "GHC80 for Extra Retouch Image",
+     "GHC350 for all Images (30 for 1 Raw Image)",
+     "GHC30 for Extra Outfit",
+     "GHC30 for Extra Head"
+    ]
+   }
+  }
+ ],
+ "terms": [
+  "50% retainer is due immediately to book and hold the date of your shoot and also serves as a cancellation fee.",
+  "The remaining balance is due the day of shoot.",
+  "Complete production will be delivered within 3-5 working days. **Weekends not included**",
+  "Clients are encouraged to cooperate with production crew during the shoot in order to ensure productivity and efficiency.",
+  "Outdoor shoots exclude transportation fees. We are available to travel, provided the client supplies a vehicle."
+ ],
+ "termsNote": "Payment of Deposit is regarded as acceptance and agreement to the Terms and Conditions stated above."
+}

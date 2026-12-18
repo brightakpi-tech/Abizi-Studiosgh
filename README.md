@@ -28,3 +28,7 @@ Requests arrive via Netlify Forms and are never auto-confirmed. Approve, reject 
 
 ## WhatsApp
 All buttons use click-to-chat links to +233570185207 with a pre-filled, encoded message. This does not send automatic replies. For real auto-replies, set up a greeting message in the free WhatsApp Business app (Settings → Business tools → Greeting message).
+
+## Packages page (`/packages/`)
+Password-protected price list. Default password `Z326Abizi` (not case-sensitive). Change it with the Netlify variable `PACKAGES_PASSWORD`.
+Prices live in `netlify/functions/packages-data.json` (never in the public folder). Edit prices there and push to GitHub.

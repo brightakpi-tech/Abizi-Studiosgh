@@ -29,7 +29,7 @@ const Abizi = (() => {
     return out.join('');
   };
 
-  const NAV = [['/', 'Home'], ['/gallery/', 'Gallery'], ['/services/', 'Services'], ['/about/', 'About'], ['/contact/', 'Contact'], ['/private/', 'Client Access']];
+  const NAV = [['/', 'Home'], ['/gallery/', 'Gallery'], ['/services/', 'Services'], ['/packages/', 'Packages'], ['/about/', 'About'], ['/contact/', 'Contact'], ['/private/', 'Client Access']];
   function chrome() {
     const s = state.settings; const path = location.pathname.replace(/index\.html$/, '');
     const isActive = h => h === '/' ? path === '/' : path.startsWith(h.replace(/\/$/, ''));
